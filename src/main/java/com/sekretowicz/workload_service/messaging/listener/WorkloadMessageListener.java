@@ -1,7 +1,6 @@
 package com.sekretowicz.workload_service.messaging.listener;
 
 import com.sekretowicz.workload_service.messaging.dto.WorkloadDto;
-import com.sekretowicz.workload_service.messaging.config.JmsConfig;
 import com.sekretowicz.workload_service.service.TrainerSummaryService;
 import com.sekretowicz.workload_service.service.WorkloadDtoValidator;
 import lombok.extern.slf4j.Slf4j;
@@ -20,7 +19,7 @@ public class WorkloadMessageListener {
     @Autowired
     private WorkloadDtoValidator validator;
 
-    @JmsListener(destination = JmsConfig.WORKLOAD_QUEUE)
+    @JmsListener(destination = "gym-crm-queue")
     public void handle(WorkloadDto dto) {
         String transactionId = UUID.randomUUID().toString();
         if (!validator.isValid(dto)) {

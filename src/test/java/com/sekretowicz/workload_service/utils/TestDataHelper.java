@@ -1,7 +1,6 @@
 package com.sekretowicz.workload_service.utils;
 
 import com.mongodb.client.MongoDatabase;
-import com.sekretowicz.workload_service.messaging.config.JmsConfig;
 import com.sekretowicz.workload_service.messaging.dto.WorkloadDto;
 import com.sekretowicz.workload_service.model.MonthSummary;
 import com.sekretowicz.workload_service.model.TrainerSummary;
@@ -9,9 +8,6 @@ import com.sekretowicz.workload_service.model.YearSummary;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.mongodb.core.MongoTemplate;
 
-import javax.management.MBeanServerConnection;
-import javax.management.ObjectName;
-import java.lang.management.ManagementFactory;
 import java.time.LocalDate;
 import java.util.List;
 
